@@ -1,9 +1,10 @@
 # Active Directory and DNS Evidence
 
-This directory contains screenshots documenting the Active Directory Domain Services and DNS configuration.
+This directory contains visual evidence of the Active Directory Domain Services and DNS configuration performed in the lab.
 
-Evidence will include:
+## Available Evidence
 
-- Active Directory Users and Computers showing the domain structure
-- DNS Manager showing the domain DNS zone
-- Domain Controller configuration and validation results
+- `active-directory-ou-structure.png` — Shows the organizational unit structure created for the Northstar environment.
+- `dns-forward-lookup-zone.png` — Shows the DNS forward lookup zone configured for the `test.lab` domain.
+
+These screenshots demonstrate basic Active Directory organization and DNS configuration in a Windows Server environment.
