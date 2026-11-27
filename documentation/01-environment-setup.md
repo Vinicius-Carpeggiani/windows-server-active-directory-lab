@@ -21,9 +21,9 @@ A Hyper-V Internal Virtual Switch named `LAB-Internal` was created to provide is
 
 | Setting | Value |
 |---|---|
-| Switch Name | LAB-Internal |
+| Switch Name | `LAB-Internal` |
 | Switch Type | Internal |
-| Network | 192.168.50.0/24 |
+| IP Subnet Used by Lab VMs | `192.168.50.0/24` |
 
 The virtual machines communicate through this isolated network.
 
@@ -33,23 +33,24 @@ The virtual machines communicate through this isolated network.
 
 | Setting | Value |
 |---|---|
-| VM Name | WS2022-DC01 |
+| VM Name | `WS2022-DC01` |
 | Operating System | Windows Server 2022 Standard Evaluation |
 | RAM | 6 GB |
 | Virtual CPUs | 2 |
 | Disk | 80 GB |
-| IP Address | 192.168.50.10 |
+| IP Address | `192.168.50.10` |
 | Role | Domain Controller and DNS Server |
 
 ### Windows Client
 
 | Setting | Value |
 |---|---|
-| VM Name | WIN11-CLIENT01 |
+| VM Name | `WIN11-CLIENT01` |
 | Operating System | Windows 11 |
-| IP Address | 192.168.50.20 |
-| DNS Server | 192.168.50.10 |
-| Domain | test.lab |
+| Hostname | `DESKTOP-IQU6AQI` |
+| IP Address | `192.168.50.20` |
+| DNS Server | `192.168.50.10` |
+| Domain | `test.lab` |
 
 ## Network Configuration
 
