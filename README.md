@@ -16,11 +16,11 @@ The environment was built and tested using virtual machines running on Microsoft
 |---|---|
 | Hypervisor | Microsoft Hyper-V |
 | Domain Controller | Windows Server 2022 |
-| Client Machine | Windows 11 |
+| Client VM | `WIN11-CLIENT01` |
+| Client Hostname | `DESKTOP-IQU6AQI` |
 | Domain Name | `test.lab` |
-| Domain Controller | `WS2022-DC01` |
+| Domain Controller Hostname | `WS2022-DC01` |
 | Domain Controller IP | `192.168.50.10` |
-| Client Computer | `DESKTOP-IQU6AQI` |
 | Client IP | `192.168.50.20` |
 | Virtual Network | `LAB-Internal` |
 | DNS Server | `192.168.50.10` |
