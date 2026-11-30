@@ -11,6 +11,7 @@ This directory contains detailed documentation of the Windows Server and Active 
 | 03 - User and Group Management | Domain accounts, security groups, and AGDLP implementation |
 | 04 - File Server Permissions | SMB shares, NTFS permissions, and access control validation |
 | 05 - Group Policy Drive Mapping | GPO configuration and automatic network drive mapping |
+| 06 - Troubleshooting Scenarios | DNS resolution, Active Directory account, and Group Policy troubleshooting |
 
 ## Documentation Approach
 
