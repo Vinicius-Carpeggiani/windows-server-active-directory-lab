@@ -166,6 +166,9 @@ The output confirmed that `GPO_Northstar_Drive_Mapping` was successfully applied
 - User access control testing
 - Group Policy drive mapping
 - Group Policy application verification
+- DNS troubleshooting and resolution
+- Active Directory account troubleshooting
+- Group Policy drive mapping troubleshooting
 
 Additional infrastructure and security administration exercises will be documented as the lab evolves.
 
