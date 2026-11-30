@@ -43,7 +43,7 @@ Resolve-DnsName WS2022-DC01.test.lab
 Resolve-DnsName test.lab
 ```
 
-The correct DNS server address was identified as `192.168.50.10`. The client was intentionally misconfigured to use `192.168.50.99`, reproducing the reported issue.
+The client was intentionally configured with an incorrect DNS server address (`192.168.50.99`) to simulate the incident. DNS queries failed until the correct server address (`192.168.50.10`) was restored.
 
 ### Root Cause
 
