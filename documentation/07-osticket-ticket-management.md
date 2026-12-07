@@ -16,9 +16,9 @@ Demonstrate a basic IT Help Desk workflow using osTicket, including ticket creat
 
 ## Implementation
 
-A simulated incident based on a previously completed Windows Server and Active Directory lab was submitted through the osTicket user portal.
+Two simulated incidents based on previously completed Windows Server and Active Directory lab exercises were submitted and managed through the osTicket user portal.
 
-### Incident: DNS Resolution Failure
+### Incident 1: DNS Resolution Failure
 
 - **Ticket Number:** 823920
 - **Requester:** Alex Morgan
@@ -28,7 +28,7 @@ A simulated incident based on a previously completed Windows Server and Active D
 - **Assigned Agent:** IT Administrator
 - **Department:** IT Support
 
-### Investigation
+#### Investigation
 
 The workstation was configured with an incorrect DNS server address (`192.168.50.99`).
 
@@ -36,7 +36,7 @@ The correct internal DNS server was `192.168.50.10` (`WS2022-DC01`).
 
 This configuration prevented the workstation from resolving internal domain names.
 
-### Resolution
+#### Resolution
 
 The DNS configuration was restored to the correct internal DNS server (`192.168.50.10`).
 
@@ -48,34 +48,72 @@ Validation included:
 - Successful DNS queries to the domain controller.
 - Successful connectivity test to the SMB service (TCP port 445).
 
-### Documentation and Communication
+#### Documentation and Communication
 
 - Recorded the initial investigation as an internal note.
 - Documented the technical resolution in a second internal note.
 - Prepared a response informing the requester that the issue had been resolved.
 - Updated the ticket status to **Resolved**.
 
+### Incident 2: Disabled Active Directory Account
+
+- **Requester:** Sarah Johnson
+- **Help Topic:** Technical Issue / Account & Access
+- **Priority:** High
+- **SLA Plan:** Default SLA
+- **Assigned Agent:** IT Administrator
+- **Department:** IT Support
+
+#### Investigation
+
+The user was unable to sign in to the corporate Windows workstation.
+
+Windows displayed the following authentication error:
+
+"Your account has been disabled. Contact your administrator."
+
+The Active Directory account (`sarah.johnson`) was found disabled in the domain.
+
+#### Resolution
+
+The account was re-enabled using Active Directory Users and Computers on `WS2022-DC01`.
+
+Validation included:
+
+- Confirmation that the account was enabled.
+- Successful authentication to the Windows 11 workstation using the existing domain credentials.
+- No password reset required.
+
+#### Documentation and Communication
+
+- Recorded the investigation and account status as an internal note.
+- Documented the account reactivation and successful login validation.
+- Informed the requester that access had been restored.
+- Updated the ticket status to **Resolved**.
+
 ## Validation
 
-The ticket history was reviewed to verify that:
+The ticket histories were reviewed to verify:
 
-- The ticket was assigned to the IT Support department and the IT Administrator agent.
-- Priority and SLA settings were applied.
-- Internal investigation and resolution notes were recorded.
-- The requester communication was registered.
-- The ticket appeared under the Closed Tickets view after being marked as Resolved.
+- Correct help topic and department selection.
+- Priority and SLA configuration.
+- Assignment to the IT Administrator agent.
+- Internal investigation and resolution notes.
+- Requester communication.
+- Ticket status updates after resolution.
 
 ## Results
 
-Successfully completed a simulated Help Desk incident lifecycle using osTicket.
+Successfully completed two simulated Help Desk incident lifecycles using osTicket.
 
-The exercise demonstrated practical understanding of:
+The exercises demonstrated practical understanding of:
 
 - Ticket creation and classification.
 - Incident prioritization and SLA management.
 - Ticket assignment and ownership.
-- Technical troubleshooting documentation.
-- Internal notes and requester communication.
+- DNS and Active Directory troubleshooting.
+- Technical documentation using internal notes.
+- Requester communication.
 - Ticket status management and resolution.
 
-**Note:** This was a simulated support scenario based on a personal Windows Server and Active Directory lab. External email delivery was not validated.
+**Note:** These were simulated support scenarios based on a personal Windows Server and Active Directory lab. External email delivery was not validated.
