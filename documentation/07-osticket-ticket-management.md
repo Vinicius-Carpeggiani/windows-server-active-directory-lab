@@ -16,7 +16,7 @@ Demonstrate a basic IT Help Desk workflow using osTicket, including ticket creat
 
 ## Implementation
 
-Two simulated incidents based on previously completed Windows Server and Active Directory lab exercises were submitted and managed through the osTicket user portal.
+Three simulated incidents based on previously completed Windows Server and Active Directory lab exercises were submitted and managed through the osTicket user portal.
 
 ### Incident 1: DNS Resolution Failure
 
@@ -91,6 +91,44 @@ Validation included:
 - Informed the requester that access had been restored.
 - Updated the ticket status to **Resolved**.
 
+### Incident 3: Network Drive Reconnection Failure
+
+- **Ticket Number:** 512705
+- **Requester:** Alex Morgan
+- **Help Topic:** Technical Issue / Software
+- **Priority:** High
+- **SLA Plan:** Default SLA
+- **Assigned Agent:** IT Administrator
+- **Department:** IT Support
+
+#### Investigation
+
+The user reported that the departmental P: network drive was unavailable on the Windows 11 workstation.
+
+Initial troubleshooting using `gpupdate /force` and `net use` showed that the drive mapping to `\\WS2022-DC01\IT$` was present but displayed a **Disconnected** status.
+
+The Domain Controller was still completing its startup process, which could have affected the network drive reconnection.
+
+#### Resolution
+
+After allowing `WS2022-DC01` to complete startup, Group Policy was refreshed again using `gpupdate /force`.
+
+The SMB connection was successfully re-established without requiring changes to the Group Policy configuration.
+
+Validation included:
+
+- Successful completion of `gpupdate /force`.
+- `net use` reporting the P: drive status as **OK**.
+- `Get-SmbMapping` confirming the mapping to `\\WS2022-DC01\IT$`.
+- Successful directory listing using `dir P:\`, confirming access to the shared folder.
+
+#### Documentation and Communication
+
+- Recorded the initial investigation and connection status as an internal note.
+- Documented the reconnection process and validation results.
+- Informed the requester that access to the departmental network drive had been restored.
+- Updated the ticket status to **Resolved**.
+
 ## Validation
 
 The ticket histories were reviewed to verify:
@@ -104,7 +142,7 @@ The ticket histories were reviewed to verify:
 
 ## Results
 
-Successfully completed two simulated Help Desk incident lifecycles using osTicket.
+Successfully completed three simulated Help Desk incident lifecycles using osTicket.
 
 The exercises demonstrated practical understanding of:
 
@@ -112,6 +150,7 @@ The exercises demonstrated practical understanding of:
 - Incident prioritization and SLA management.
 - Ticket assignment and ownership.
 - DNS and Active Directory troubleshooting.
+- Network drive and Group Policy troubleshooting.
 - Technical documentation using internal notes.
 - Requester communication.
 - Ticket status management and resolution.
