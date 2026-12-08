@@ -1,177 +1,150 @@
-# Windows Server & Active Directory Lab
+# IT Infrastructure & Help Desk Lab
 
-A hands-on IT infrastructure lab built with Windows Server 2022, Active Directory Domain Services, DNS, Group Policy, SMB file sharing, and Hyper-V.
+A hands-on IT infrastructure and Help Desk portfolio built using Microsoft Hyper-V, Windows Server 2022, Windows 11, Ubuntu Server, Active Directory, and osTicket.
 
 ## Project Overview
 
-This project simulates a small company's IT infrastructure for **Northstar Solutions**, a fictional organization with three departments: IT, Human Resources (HR), and Finance.
+This portfolio documents the implementation and administration of a fictional company's IT environment, **Northstar Solutions**.
 
-The main goal is to gain practical experience with Windows Server administration, centralized identity management, access control, network file sharing, and Group Policy.
+The lab was designed to develop practical skills in Windows Server administration, centralized identity management, network services, access control, Linux server administration, and IT Help Desk operations.
 
-The environment was built and tested using virtual machines running on Microsoft Hyper-V.
+The environment includes a Windows domain infrastructure and a Linux-based ticketing system, with simulated incidents used to practice technical troubleshooting and support workflows.
 
 ## Lab Environment
 
+The virtual environment was built using Microsoft Hyper-V on a Windows 10 Pro host.
+
 | Component | Configuration |
 |---|---|
+| Host Operating System | Windows 10 Pro |
+| CPU | AMD Ryzen 5 3600 |
+| Memory | 16 GB RAM |
 | Hypervisor | Microsoft Hyper-V |
-| Domain Controller | Windows Server 2022 |
-| Client VM | `WIN11-CLIENT01` |
-| Client Hostname | `DESKTOP-IQU6AQI` |
-| Domain Name | `test.lab` |
-| Domain Controller Hostname | `WS2022-DC01` |
-| Domain Controller IP | `192.168.50.10` |
-| Client IP | `192.168.50.20` |
+| Windows Server | Windows Server 2022 Standard Evaluation |
+| Windows Client | Windows 11 |
+| Linux Server | Ubuntu Server 24.04.5 LTS |
+| Domain Controller | `WS2022-DC01` |
+| Windows Client Hostname | `DESKTOP-IQU6AQI` |
+| Linux Server Hostname | `linux-helpdesk01` |
+| Active Directory Domain | `test.lab` |
 | Virtual Network | `LAB-Internal` |
-| DNS Server | `192.168.50.10` |
 
-## Active Directory Structure
+## Project 1 – Windows Server & Active Directory
 
-The Active Directory environment was organized using Organizational Units (OUs) to separate users, computers, groups, and servers.
+Implemented a Windows domain environment simulating a small company's IT infrastructure.
 
-```text
-test.lab
-└── Northstar
-    ├── Computers
-    ├── Groups
-    ├── Servers
-    └── Users
-        ├── IT
-        │   └── Alex Morgan
-        ├── HR
-        │   └── Sarah Johnson
-        └── Finance
-            └── Michael Brown
-```
+### Infrastructure and Services
 
-## User and Group Management
+- Installed and configured Windows Server 2022.
+- Deployed Active Directory Domain Services (AD DS).
+- Configured DNS for internal domain name resolution.
+- Created and organized Organizational Units (OUs).
+- Joined a Windows 11 workstation to the domain.
 
-Three domain user accounts were created to represent the company's departments:
+### User and Access Management
 
-| User | Department | Account |
+- Created domain user accounts for IT, HR, and Finance.
+- Configured Global and Domain Local Security Groups.
+- Implemented the AGDLP access control model.
+- Created department-specific SMB network shares.
+- Configured NTFS and SMB permissions.
+- Validated authorized and unauthorized resource access.
+
+### Group Policy Management
+
+- Created and linked Group Policy Objects (GPOs).
+- Configured Group Policy Preferences for network drive mapping.
+- Implemented security group-based Item-Level Targeting.
+- Validated policy application and drive mapping using PowerShell.
+
+## Project 2 – Linux Server & osTicket Help Desk
+
+Deployed a Linux-based Help Desk ticketing system to simulate an IT support environment.
+
+### Server Installation and Configuration
+
+- Installed Ubuntu Server 24.04.5 LTS.
+- Configured SSH remote administration.
+- Installed and configured Apache.
+- Installed PHP and required extensions.
+- Installed and configured MariaDB.
+- Deployed osTicket 1.18.4.
+- Applied basic installation security and configuration steps.
+
+### osTicket Configuration and Ticket Management
+
+- Configured the IT Support department and administrator agent.
+- Created Help Topics for common IT support requests.
+- Configured ticket priorities and SLA plans.
+- Implemented automatic ticket assignment.
+- Created, classified, investigated, and resolved simulated support tickets.
+- Documented investigations using internal notes.
+- Communicated resolutions to requesters.
+
+## Troubleshooting and Incident Management
+
+Performed simulated troubleshooting exercises across the Windows infrastructure and Help Desk environment.
+
+| Incident | Area | Issue |
 |---|---|---|
-| Alex Morgan | IT | `alex.morgan` |
-| Sarah Johnson | HR | `sarah.johnson` |
-| Michael Brown | Finance | `michael.brown` |
+| INC-001 | DNS | Incorrect DNS server configuration |
+| INC-002 | Active Directory | Disabled domain user account |
+| INC-003 | Group Policy | Incorrect drive mapping security group targeting |
+| Ticket 823920 | osTicket | DNS resolution failure |
+| Ticket 2 | osTicket | Disabled Active Directory account |
+| Ticket 512705 | osTicket | Network drive reconnection failure |
 
-Security groups were configured following the **AGDLP (Accounts, Global Groups, Domain Local Groups, Permissions)** model.
+The exercises followed a structured troubleshooting process involving issue identification, investigation, root cause analysis, corrective action, and validation.
 
-**Global Security Groups:**
-- `GG_IT_Users`
-- `GG_HR_Users`
-- `GG_Finance_Users`
+## Technical Documentation
 
-**Domain Local Security Groups:**
-- `DL_IT_Modify`
-- `DL_HR_Modify`
-- `DL_Finance_Modify`
+Detailed implementation steps, configurations, and validation results are available in the [`documentation`](documentation/README.md) directory.
 
-Each Global Group was added to its corresponding Domain Local Group. Department-specific permissions were assigned through the Domain Local Groups.
-
-## File Server and Access Control
-
-A centralized folder structure was created on the Domain Controller:
-
-```text
-C:\Shared
-├── IT
-├── HR
-└── Finance
-```
-
-Three hidden SMB network shares were configured:
-
-| Share | Network Path |
+| Document | Description |
 |---|---|
-| IT | `\\WS2022-DC01\IT$` |
-| HR | `\\WS2022-DC01\HR$` |
-| Finance | `\\WS2022-DC01\Finance$` |
-
-NTFS and SMB permissions were configured to provide department-specific access.
-
-The corresponding Domain Local Groups were granted Modify permissions on their department folders and Change permissions on their SMB shares.
-
-Domain Administrators retained administrative access.
-
-### Access Control Validation
-
-Each user was tested using their own domain account.
-
-| User | Authorized Share | Unauthorized Shares |
-|---|---|---|
-| Alex Morgan | IT | HR, Finance |
-| Sarah Johnson | HR | IT, Finance |
-| Michael Brown | Finance | IT, HR |
-
-All three users successfully accessed and created folders in their authorized shares. Attempts to access other departments' shares resulted in **Access Denied**.
-
-## Group Policy Management
-
-A Group Policy Object named `GPO_Northstar_Drive_Mapping` was created and linked to the `Northstar` OU.
-
-Using **Group Policy Preferences (GPP)**, network drives were configured under:
-
-`User Configuration > Preferences > Windows Settings > Drive Maps`
-
-Three drive mappings were configured using **Item-Level Targeting** based on security group membership.
-
-| Security Group | Drive Letter | Network Location |
-|---|---|---|
-| `GG_IT_Users` | P: | `\\WS2022-DC01\IT$` |
-| `GG_HR_Users` | P: | `\\WS2022-DC01\HR$` |
-| `GG_Finance_Users` | P: | `\\WS2022-DC01\Finance$` |
-
-The `Update` action and `Reconnect` option were configured for all three mappings.
-
-### Group Policy Validation
-
-The drive mappings were tested by logging in with each department's domain account.
-
-Each user automatically received the correct network drive during logon.
-
-The Group Policy application was also verified using:
-
-```powershell
-gpresult /r /scope user
-```
-
-The output confirmed that `GPO_Northstar_Drive_Mapping` was successfully applied to the domain user `michael.brown`.
+| 01 - Environment Setup | Hyper-V configuration, virtual machines, and network setup |
+| 02 - Active Directory | Domain Controller, DNS, and Organizational Unit structure |
+| 03 - User and Group Management | Domain accounts, security groups, and AGDLP implementation |
+| 04 - File Server Permissions | SMB shares, NTFS permissions, and access control validation |
+| 05 - Group Policy Drive Mapping | GPO configuration and automatic network drive mapping |
+| 06 - Troubleshooting Scenarios | Windows infrastructure troubleshooting exercises |
+| 07 - osTicket Ticket Management | Help Desk configuration, ticket lifecycle, and incident resolution |
 
 ## Skills Demonstrated
 
 - Windows Server 2022 Administration
 - Active Directory Domain Services (AD DS)
 - DNS Configuration and Troubleshooting
-- Organizational Unit (OU) Management
-- User and Security Group Management
-- AGDLP Access Control Model
-- NTFS Permissions
-- SMB File Sharing
-- Group Policy Management
-- Group Policy Preferences (GPP)
-- Security Group Filtering and Item-Level Targeting
+- Organizational Unit and User Management
+- Security Groups and AGDLP
+- NTFS Permissions and SMB File Sharing
+- Group Policy Management (GPO)
+- Group Policy Preferences and Item-Level Targeting
 - Hyper-V Virtualization
-- PowerShell Administration
-- Troubleshooting and Access Control Validation
+- Ubuntu Server Administration
+- Linux Command-Line Administration
+- SSH Remote Access
+- Apache Web Server
+- PHP and MariaDB
+- osTicket Configuration and Ticket Management
+- Incident Classification and Prioritization
+- Technical Documentation
+- Troubleshooting and Problem Resolution
 
 ## Project Status
 
-**Completed and validated:**
-- Hyper-V virtual machine environment
-- Windows Server 2022 domain controller
-- Active Directory domain and organizational structure
-- Domain users and security groups
-- AGDLP group membership configuration
-- Department-specific NTFS and SMB permissions
-- User access control testing
-- Group Policy drive mapping
-- Group Policy application verification
-- DNS troubleshooting and resolution
-- Active Directory account troubleshooting
-- Group Policy drive mapping troubleshooting
+**Completed:**
+- Windows Server and Active Directory infrastructure.
+- Domain user and security group management.
+- Department-specific file sharing and access control.
+- Group Policy drive mapping.
+- Windows infrastructure troubleshooting scenarios.
+- Ubuntu Server and osTicket deployment.
+- Help Desk configuration and three simulated ticket lifecycles.
+- Technical documentation of implementation and troubleshooting activities.
 
-Additional infrastructure and security administration exercises will be documented as the lab evolves.
+Additional infrastructure, security, and monitoring exercises may be added as the portfolio evolves.
 
 ---
 
-*This is a fictional lab environment created for hands-on learning and professional development. All users and organizational data are fictitious.*
+*This portfolio represents a fictional lab environment created for hands-on learning and professional development. All users, departments, and organizational data are fictitious. No production infrastructure is involved.*
