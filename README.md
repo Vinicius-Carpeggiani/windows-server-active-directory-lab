@@ -91,7 +91,7 @@ Performed simulated troubleshooting exercises across the Windows infrastructure 
 | INC-002 | Active Directory | Disabled domain user account |
 | INC-003 | Group Policy | Incorrect drive mapping security group targeting |
 | Ticket 823920 | osTicket | DNS resolution failure |
-| Ticket 2 | osTicket | Disabled Active Directory account |
+| Disabled Account | osTicket | Disabled Active Directory account |
 | Ticket 512705 | osTicket | Network drive reconnection failure |
 
 The exercises followed a structured troubleshooting process involving issue identification, investigation, root cause analysis, corrective action, and validation.
